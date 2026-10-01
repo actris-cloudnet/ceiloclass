@@ -154,7 +154,7 @@ def _add_arguments(p: argparse.ArgumentParser) -> None:
 def _default_date(args: argparse.Namespace) -> None:
     """Default --date to today (UTC, as Cloudnet days are) when fetching data."""
     if args.site and not args.date and not args.files:
-        args.date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        args.date = datetime.datetime.now(datetime.UTC).date().isoformat()
         logging.info("No --date given, using today (%s UTC)", args.date)
 
 

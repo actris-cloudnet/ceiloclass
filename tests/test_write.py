@@ -9,7 +9,7 @@ from ceiloclass.write import write_classification
 
 def _classification() -> Classification:
     """A tiny 3-profile x 4-gate classification with a NaN freezing level."""
-    day = datetime.datetime(2025, 6, 24, tzinfo=datetime.timezone.utc)
+    day = datetime.datetime(2025, 6, 24, tzinfo=datetime.UTC)
     time = np.array([day + datetime.timedelta(hours=h) for h in (0.0, 1.5, 3.0)])
     rng = np.array([100.0, 200.0, 300.0, 400.0])
     target = np.array(

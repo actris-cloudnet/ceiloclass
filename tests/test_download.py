@@ -157,7 +157,7 @@ def test_select_many_interactive_prompts(monkeypatch):
 def test_date_defaults_to_today_when_fetching():
     args = argparse.Namespace(site="kenttarova", date=None, files=[])
     cli._default_date(args)
-    today = datetime.datetime.now(datetime.timezone.utc).date()
+    today = datetime.datetime.now(datetime.UTC).date()
     assert datetime.date.fromisoformat(args.date) in (
         today,
         today - datetime.timedelta(days=1),  # the day rolled over mid-test

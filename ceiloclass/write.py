@@ -248,7 +248,7 @@ def _write_global_attributes(
     source_files: Sequence[str | PathLike] | None,
 ) -> None:
     """Write CF and provenance global attributes."""
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     nc.Conventions = "CF-1.8"
     nc.title = "Ceilometer target classification" + (
         f" from {location}" if location else ""
