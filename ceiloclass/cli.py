@@ -19,9 +19,9 @@ from ceilopyter import (
     read_cs135,
     read_ct25k,
     read_ld40,
-    read_lidar,
 )
 
+from .harmonized import read_lidar
 from .classification import Target, classify
 from .download import (
     LidarSource,
