@@ -30,10 +30,6 @@ ceiloclass = "ceiloclass.cli:main"
 Homepage = "https://github.com/actris-cloudnet/ceiloclass"
 Issues = "https://github.com/actris-cloudnet/ceiloclass/issues"
 
-# Allows the temporary git URL dependency on the ceilopyter ceiloclass branch.
-[tool.hatch.metadata]
-allow-direct-references = true
-
 [tool.hatch.version]
 path = "ceiloclass/version.py"
 

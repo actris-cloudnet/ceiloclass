@@ -1,6 +1,7 @@
 # ceiloclass
 
 [![CI](https://github.com/actris-cloudnet/ceiloclass/actions/workflows/ci.yml/badge.svg)](https://github.com/actris-cloudnet/ceiloclass/actions/workflows/ci.yml)
+[![PyPI version](https://badge.fury.io/py/ceiloclass.svg)](https://badge.fury.io/py/ceiloclass)
 
 Cloud, aerosol and precipitation classification from ceilometer / lidar
 backscatter and model temperature. Built on
@@ -9,14 +10,8 @@ harmonizing the instrument data.
 
 ## Installation
 
-Not yet on PyPI, so install from source:
-
 ```sh
-git clone https://github.com/actris-cloudnet/ceiloclass.git
-cd ceiloclass
-python3 -m venv venv
-source venv/bin/activate
-pip install .
+pip install ceiloclass
 ```
 
 ## Usage
