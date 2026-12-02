@@ -11,12 +11,11 @@ from os import PathLike
 import netCDF4
 import numpy as np
 import numpy.typing as npt
-from cftime import num2pydate
-from numpy import ma
-
 from ceilopyter.ceilo import Ceilo
 from ceilopyter.ceilo_raw import CeiloRaw
 from ceilopyter.noise import NOISE_FLOORS, remove_noise
+from cftime import num2pydate
+from numpy import ma
 
 # Substrings of the product `source` attribute mapped to a ceilopyter
 # instrument. Ordered so more specific names (CHM15kx) are matched first.
@@ -97,8 +96,10 @@ def read_lidar(
                 "Unrecognized lidar source %r; using the product's screening", source
             )
         else:
-            beta_uncorr = beta_raw / (rng*1e-3)
-            is_noise, beta_smooth = remove_noise(time, rng, beta_uncorr, noise_floor=NOISE_FLOORS[instrument])
+            beta_uncorr = beta_raw / (rng * 1e-3)
+            is_noise, beta_smooth = remove_noise(
+                time, rng, beta_uncorr, noise_floor=NOISE_FLOORS[instrument]
+            )
             beta = ma.masked_where(is_noise, beta_raw)
     # Keep depolarization wherever it exists; only drop it entirely if no file
     # has it. Files that lack it contribute masked spans rather than discarding
@@ -127,7 +128,13 @@ def read_lidar(
     )
 
     raw = CeiloRaw(time, rng, beta_raw, wavelength, zenith, depol=depol)
-    return Ceilo(raw, beta_raw=beta_raw, beta=beta, calibration_factor=calibration)
+    return Ceilo(
+        raw,
+        beta_raw=beta_raw,
+        beta=beta,
+        calibration_factor=calibration,
+        depol=depol,
+    )
 
 
 def _detect_instrument(source: str) -> str | None:

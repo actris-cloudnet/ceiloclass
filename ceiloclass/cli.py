@@ -21,7 +21,6 @@ from ceilopyter import (
     read_ld40,
 )
 
-from .harmonized import read_lidar
 from .classification import Target, classify
 from .download import (
     LidarSource,
@@ -32,6 +31,7 @@ from .download import (
     site_altitude,
     site_geolocation,
 )
+from .harmonized import read_lidar
 from .model import read_altitude, read_geolocation
 from .plot import plot_classification
 from .write import write_classification

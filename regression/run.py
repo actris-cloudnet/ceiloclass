@@ -49,10 +49,11 @@ from pathlib import Path
 
 import numpy as np
 import numpy.typing as npt
-from ceilopyter import average_time, read_lidar
+from ceilopyter import average_time
 
 from ceiloclass import Target, classify, read_altitude
 from ceiloclass.download import download_source, fetch_model, list_harmonized_sources
+from ceiloclass.harmonized import read_lidar
 
 BASELINE_PATH = Path(__file__).with_name("baseline.json")
 DEFAULT_DATA_DIR = Path(__file__).with_name("data")

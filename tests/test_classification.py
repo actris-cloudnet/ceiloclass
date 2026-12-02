@@ -591,7 +591,7 @@ def _synthetic_ceilo(beta_masked, depol=None):
     )
     rng = np.arange(beta_masked.shape[1]) * 30.0
     raw = CeiloRaw(time, rng, beta_masked, 910.0, depol=depol)
-    return Ceilo(raw, ma.filled(beta_masked, 0.0), beta_masked, 1.0)
+    return Ceilo(raw, ma.filled(beta_masked, 0.0), 1.0, beta=beta_masked, depol=depol)
 
 
 def _model(tw):
